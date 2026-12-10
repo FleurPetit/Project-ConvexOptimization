@@ -1,7 +1,4 @@
-# DFL vs. MSE for a capped mean–variance portfolio QP — REAL data (monthly stock returns)
-
-NumPy/SciPy only (no CVXPY/PyTorch: the development sandbox had no internet).
-`report.pdf` is the final report.
+# Decision-Focused vs. Prediction-Focused Learning for Portfolio Optimization
 
 ## Dataset (real)
 * `data/Stocks.csv`: Yahoo Finance monthly prices (header line: "Data source: https://finance.yahoo.com"), a file shipped with matplotlib (`matplotlib/mpl-data/sample_data/Stocks.csv`), copied here so the project is self-contained. Columns IBM, AAPL, MSFT, XRX, AMZN, DELL, GOOGL, ADBE, ^GSPC, ^IXIC.

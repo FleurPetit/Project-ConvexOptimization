@@ -1,0 +1,7 @@
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.0.6
+matplotlib==3.11.2
+scikit-learn==1.9.1   # Ledoit-Wolf covariance (real-data study)
+reportlab==5.0.1   # only for the report builders
+pypdf              # only to count pages (optional)

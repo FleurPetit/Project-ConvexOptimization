@@ -1,0 +1,9 @@
+[A] gamma= 3.0: 3 folds x 27 months x {hindsight, MSE, DFL} | max KKT viol 1.7e-13 | max|dx| vs SLSQP 9.1e-08 | max|d obj| 3.1e-14
+[A] gamma=10.0: 3 folds x 27 months x {hindsight, MSE, DFL} | max KKT viol 5.4e-13 | max|dx| vs SLSQP 1.4e-07 | max|d obj| 2.9e-13
+[A] gamma=30.0: 3 folds x 27 months x {hindsight, MSE, DFL} | max KKT viol 1.8e-13 | max|dx| vs SLSQP 7.2e-08 | max|d obj| 3.2e-14
+[B] fold 0 initial    : dL/dc_hat on 96 train months (91 non-zero; 0 at kinks excluded): max abs err 4.3e-12, max rel err 5.9e-12 | param-grad rel err 8.2e-12 | zero-gradient months 5%
+[B] fold 0 trained DFL: dL/dc_hat on 96 train months (26 non-zero; 0 at kinks excluded): max abs err 2.8e-12, max rel err 3.9e-12 | param-grad rel err 1.3e-11 | zero-gradient months 73%
+[B] fold 1 initial    : dL/dc_hat on 96 train months (90 non-zero; 0 at kinks excluded): max abs err 2.7e-12, max rel err 3.4e-11 | param-grad rel err 1.0e-11 | zero-gradient months 6%
+[B] fold 1 trained DFL: dL/dc_hat on 96 train months (9 non-zero; 0 at kinks excluded): max abs err 1.0e-12, max rel err 2.2e-12 | param-grad rel err 2.2e-11 | zero-gradient months 91%
+[B] fold 2 initial    : dL/dc_hat on 96 train months (76 non-zero; 1 at kinks excluded): max abs err 2.6e-12, max rel err 9.3e-12 | param-grad rel err 5.4e-12 | zero-gradient months 20%
+[B] fold 2 trained DFL: dL/dc_hat on 96 train months (7 non-zero; 0 at kinks excluded): max abs err 8.1e-12, max rel err 2.3e-12 | param-grad rel err 1.2e-11 | zero-gradient months 93%

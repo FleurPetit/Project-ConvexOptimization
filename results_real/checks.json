@@ -1,0 +1,84 @@
+{
+ "solver": [
+  {
+   "gamma": 3.0,
+   "max_kkt": 1.7497114868092467e-13,
+   "max_dx_slsqp": 9.136388645636373e-08,
+   "max_dobj_slsqp": 3.116951141635127e-14
+  },
+  {
+   "gamma": 10.0,
+   "max_kkt": 5.417888360170764e-13,
+   "max_dx_slsqp": 1.3559058076317854e-07,
+   "max_dobj_slsqp": 2.9332092310596636e-13
+  },
+  {
+   "gamma": 30.0,
+   "max_kkt": 1.7996715229173788e-13,
+   "max_dx_slsqp": 7.24311591260296e-08,
+   "max_dobj_slsqp": 3.241851231905457e-14
+  }
+ ],
+ "signal": [
+  {
+   "fold": 0,
+   "model": "initial",
+   "n_nonzero": 91,
+   "n_kink_excluded": 0,
+   "max_abs_err": 4.307221246335757e-12,
+   "max_rel_err": 5.907931079432605e-12,
+   "param_rel_err": 8.197072761222112e-12,
+   "zero_grad_frac": 0.052083333333333336
+  },
+  {
+   "fold": 0,
+   "model": "trained DFL",
+   "n_nonzero": 26,
+   "n_kink_excluded": 0,
+   "max_abs_err": 2.837063917127125e-12,
+   "max_rel_err": 3.927335761855647e-12,
+   "param_rel_err": 1.3008762676558657e-11,
+   "zero_grad_frac": 0.7291666666666666
+  },
+  {
+   "fold": 1,
+   "model": "initial",
+   "n_nonzero": 90,
+   "n_kink_excluded": 0,
+   "max_abs_err": 2.687461364558885e-12,
+   "max_rel_err": 3.392855332216453e-11,
+   "param_rel_err": 1.0362313775165322e-11,
+   "zero_grad_frac": 0.0625
+  },
+  {
+   "fold": 1,
+   "model": "trained DFL",
+   "n_nonzero": 9,
+   "n_kink_excluded": 0,
+   "max_abs_err": 9.960920976936904e-13,
+   "max_rel_err": 2.2334463431374615e-12,
+   "param_rel_err": 2.1733569100003956e-11,
+   "zero_grad_frac": 0.90625
+  },
+  {
+   "fold": 2,
+   "model": "initial",
+   "n_nonzero": 76,
+   "n_kink_excluded": 1,
+   "max_abs_err": 2.6485480475457734e-12,
+   "max_rel_err": 9.287985925144034e-12,
+   "param_rel_err": 5.383965705339649e-12,
+   "zero_grad_frac": 0.19791666666666666
+  },
+  {
+   "fold": 2,
+   "model": "trained DFL",
+   "n_nonzero": 7,
+   "n_kink_excluded": 0,
+   "max_abs_err": 8.144818153255073e-12,
+   "max_rel_err": 2.257688374733369e-12,
+   "param_rel_err": 1.1789439860589667e-11,
+   "zero_grad_frac": 0.9270833333333334
+  }
+ ]
+}

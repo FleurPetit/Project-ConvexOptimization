@@ -1,0 +1,5 @@
+Model,Test MSE vs y,Mean realised cost,Mean regret,Mean monthly return,Rank IC,L1 gap to hindsight
+Linear + MSE loss,0.0075 ± 0.0001,-0.0016 ± 0.0016,0.0473 ± 0.0016,0.0174 ± 0.0016,0.077 ± 0.020,1.165 ± 0.019
+Linear + DFL loss,0.0634 ± 0.0164,0.0014 ± 0.0010,0.0503 ± 0.0010,0.0160 ± 0.0020,0.002 ± 0.022,1.220 ± 0.017
+Baseline: train-mean plug-in,0.0066 ± 0.0000,-0.0011 ± 0.0000,0.0478 ± 0.0000,0.0161 ± 0.0000,-,1.138 ± 0.000
+Baseline: equal weight 1/n,-,-0.0023 ± 0.0000,0.0467 ± 0.0000,0.0172 ± 0.0000,-,1.108 ± 0.000

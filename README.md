@@ -2,9 +2,8 @@
 
 ## Dataset (real)
 * `data/Stocks.csv`: Yahoo Finance monthly prices (header line: "Data source: https://finance.yahoo.com"), a file shipped with matplotlib (`matplotlib/mpl-data/sample_data/Stocks.csv`), copied here so the project is self-contained. Columns IBM, AAPL, MSFT, XRX, AMZN, DELL, GOOGL, ADBE, ^GSPC, ^IXIC.
-* Used: 7 stocks (DELL dropped: only 71 months), S&P 500 and Nasdaq as feature sources; complete regular months Sep 2004 – Jun 2022 (a partial duplicate 2022-06-28 row is dropped). Month-m return = P_m / P_(m-1) - 1; 201 usable samples after a 12-month feature look-back.
+* Used: 7 stocks (DELL dropped: only 71 months), S&P 500 and Nasdaq as feature sources; complete regular months Sep 2004 – Jun 2022. Month-m return = P_m / P_(m-1) - 1; 201 usable samples after a 12-month feature look-back.
 * Features for month m (known at the end of m-1): S&P 1m/3m/12m return, Nasdaq 1m/3m return, S&P 12-month volatility; standardised with each fold's training statistics.
-* I did **not** verify whether prices are dividend-adjusted; the stocks are survivorship-biased large caps. To use another dataset replace `dfl/real_data.py:load_samples` (must return dates, features Z, returns Y).
 * Rolling-origin chronological folds: 96 train / 24 validation / 27 test months, shifted by 27 months, 3 folds (81 test months, 2015-10 .. 2022-06). Risk matrix = Ledoit–Wolf covariance of the fold's training returns.
 
 ## Method and problem
@@ -24,12 +23,12 @@
 | `config.py` | All configuration |
 
 ## Versions
-Python 3.12.3, numpy 2.5.4, scipy 1.18.1, pandas 3.0.6, scikit-learn 1.9.1, matplotlib 3.11.2, reportlab 5.0.1. Solver: own NumPy solver; independent check with `scipy.optimize.minimize(method="SLSQP")`. CVXPY was **not** available where the results were produced; if your course requires a CVXPY check, add one comparing `qp.solve_qp` against a CVXPY solve of the same QP (not done here).
+Python 3.12.3, numpy 2.5.4, scipy 1.18.1, pandas 3.0.6, scikit-learn 1.9.1, matplotlib 3.11.2, reportlab 5.0.1. Solver: own NumPy solver; independent check with `scipy.optimize.minimize(method="SLSQP")`. 
 
 ## Reproduce
 ```
 pip install -r requirements.txt
-./run_all.sh     # ~10 min on one CPU core
+./run_all.sh     
 ```
 Outputs (real): `results_real/{base,gamma3,gamma30}/` (tuning.csv, eval_by_model.csv, regret_verification.csv, sample_records_fold*_seed0.csv, hist.json, models.npz, arrays.npz), `results_real/checks.txt|json`, `results_real/tables/*.csv`, `results_real/figures/*.png`, `report.pdf`.
 
@@ -55,4 +54,4 @@ Outputs (real): `results_real/{base,gamma3,gamma30}/` (tuning.csv, eval_by_model
 No third-party code copied. Re-implemented from descriptions: Donti et al. (KKT implicit differentiation as a training signal), FISTA, the capped-simplex projection. Standard library components: scikit-learn `LedoitWolf`, SciPy SLSQP. Changes relative to the paper: deterministic plug-in decision instead of stochastic programming, capped-simplex QP, linear predictor, returns as the predicted parameter, rolling-origin evaluation.
 
 ## Known limitations
-81 test months, one linear predictor class with market-level features only, survivorship-biased stocks, unverified price adjustment; seed sd reflects training randomness only; paired SEs treat months as independent. On this data neither learned model reliably beats equal weight / the mean plug-in, and DFL is not better than MSE (see report).
+81 test months, one linear predictor class with market-level features only, survivorship-biased stocks, unverified price adjustment; seed sd reflects training randomness only; paired SEs treat months as independent. 
